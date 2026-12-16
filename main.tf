@@ -1,6 +1,6 @@
 
 provider "aws" {
-  region = "ap-south-1"
+  region = var.aws_region
 }
 
 # Create a VPC
@@ -67,14 +67,14 @@ resource "aws_security_group" "allow_tls" {
 resource "aws_subnet" "SUBNET1" {
   vpc_id     = aws_vpc.first_vpc.id
   cidr_block = "10.0.1.0/24"
-  availability_zone       = "ap-south-1a"
+  availability_zone       = var.aws_region
 
   tags = {
     Name = "my_subnet"
   }
 }
 resource "aws_ebs_volume" "hd1" {
-  availability_zone = "ap-south-1a"
+  availability_zone = var.aws_region
   size              = 2
 
   tags = {
